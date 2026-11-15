@@ -22,6 +22,14 @@ RESEND_API_KEY=
 NEXT_PUBLIC_SITE_URL=        # used for metadataBase (OG tags)
 ```
 
+## Feature design docs
+
+`docs/features/` holds one living design doc per feature (method + index in `docs/features/README.md`, template in `_TEMPLATE.md`).
+- Before planning or building a feature, check for an existing doc and read it.
+- New feature plan → create `docs/features/<slug>.md` from the template and add it to the README index.
+- During/after implementation → update `status`, `commits`, `migrations`, **Decisions** and **Deviations from plan** in the same doc, and keep the README index row in sync.
+- Bugs go in `FIXLOG.md`, security narratives in `supabase/SECURITY_FIXES.md` (both gitignored). Design docs are committed, so no customer data or secrets.
+
 ## Tech stack
 
 Next.js 15 App Router · TypeScript · Tailwind CSS · shadcn/ui · Supabase (PostgreSQL + Auth + Storage + RLS) · Resend (email) · Vercel (deploy) · pnpm
