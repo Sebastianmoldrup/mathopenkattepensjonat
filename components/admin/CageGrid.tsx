@@ -20,6 +20,7 @@ import type {
   CageOption,
   CageConflict,
 } from '@/lib/admin/cageActions'
+import MonthPicker from '@/components/admin/MonthPicker'
 
 const SECTIONS = [
   {
@@ -112,6 +113,7 @@ export default function CageGrid({
   const [sidebarFreeCages, setSidebarFreeCages] = useState<CageOption[]>([])
   const [selected, setSelected] = useState<SelectedBlock | null>(null)
   const [isPending, startTransition] = useTransition()
+  const latestRequest = useRef(0)
 
   useEffect(() => {
     refreshData(windowStart)
@@ -130,34 +132,39 @@ export default function CageGrid({
   )
 
   async function refreshData(from: Date) {
+    const requestId = ++latestRequest.current
     const dim = new Date(from.getFullYear(), from.getMonth() + 1, 0).getDate()
     const to = addDays(from, dim - 1)
     const [newAssignments, newUnassigned] = await Promise.all([
       getCageAssignments(localStr(from), localStr(to)),
       getUnassignedConfirmed(),
     ])
+    // A newer request has started since — drop this stale response
+    if (requestId !== latestRequest.current) return
     setAssignments(newAssignments)
     setUnassigned(newUnassigned)
   }
 
-  function handleMonthChange(direction: -1 | 0 | 1) {
-    let newStart: Date
-    if (direction === 0) {
-      const t = new Date()
-      newStart = new Date(t.getFullYear(), t.getMonth(), 1)
-    } else {
-      newStart = new Date(
-        windowStart.getFullYear(),
-        windowStart.getMonth() + direction,
-        1
-      )
-    }
+  function goToMonth(target: Date) {
+    const newStart = new Date(target.getFullYear(), target.getMonth(), 1)
+    if (newStart.getTime() === windowStart.getTime()) return
     setWindowStart(newStart)
     setSelected(null)
     startTransition(async () => {
       await refreshData(newStart)
     })
   }
+
+  function handleMonthChange(direction: -1 | 0 | 1) {
+    if (direction === 0) return goToMonth(new Date())
+    goToMonth(
+      new Date(windowStart.getFullYear(), windowStart.getMonth() + direction, 1)
+    )
+  }
+
+  const unassignedMonths = new Set(
+    unassigned.flatMap((b) => [b.date_from.slice(0, 7), b.date_to.slice(0, 7)])
+  )
 
   async function handleSelectBlock(block: SelectedBlock) {
     const from =
@@ -609,6 +616,12 @@ export default function CageGrid({
           >
             Neste ›
           </button>
+          <MonthPicker
+            value={windowStart}
+            onSelect={goToMonth}
+            disabled={isPending}
+            markedMonths={unassignedMonths}
+          />
         </div>
         <span className="text-sm font-medium text-foreground">
           {format(windowStart, 'MMMM yyyy', { locale: nb })}
