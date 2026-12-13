@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { useCloseOnHide } from '@/lib/hooks/useCloseOnHide'
 import { useRouter } from 'next/navigation'
 import { format, parseISO } from 'date-fns'
 import { nb } from 'date-fns/locale'
@@ -71,6 +72,11 @@ export function SjekklisteClient({
   const [pickerOpen, setPickerOpen] = useState(false)
   const [dirty, setDirty] = useState({ morgen: false, dagKveld: false })
   const [pendingDate, setPendingDate] = useState<string | null>(null)
+  // Close on navigation -- see lib/hooks/useCloseOnHide.ts
+  useCloseOnHide(() => {
+    setPickerOpen(false)
+    setPendingDate(null)
+  })
   const requestRef = useRef(0)
 
   const isDirty = dirty.morgen || dirty.dagKveld

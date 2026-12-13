@@ -3,7 +3,14 @@
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 
-export type CageSection = 'standard' | 'senior_comfort' | 'suite' | 'outdoor'
+// 'other' = the "Uten bur" placeholder slots in burplassering (cats placed
+// without a physical cage) -- not a real cage, has no global cage number.
+export type CageSection =
+  | 'standard'
+  | 'senior_comfort'
+  | 'suite'
+  | 'outdoor'
+  | 'other'
 
 export type CageAssignment = {
   assignment_id: string

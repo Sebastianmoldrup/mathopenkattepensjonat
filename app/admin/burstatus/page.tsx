@@ -2,10 +2,13 @@ import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { addDays } from 'date-fns'
 import { adminGetCheckinCheckoutByDate } from '@/lib/admin/actions'
-import { getCageAssignments } from '@/lib/admin/cageActions'
-import { getCageDayConfirmations } from '@/lib/admin/cageStatusActions'
+import {
+  getCageAssignments,
+  getUnassignedConfirmed,
+} from '@/lib/admin/cageActions'
 import { createClient } from '@/lib/supabase/server'
 import BurstatusClient from '@/components/admin/BurstatusClient'
+import { osloToday } from '@/lib/admin/burstatus'
 
 function localStr(d: Date): string {
   const y = d.getFullYear()
@@ -29,17 +32,23 @@ async function BurstatusLoader({
 }) {
   await connection()
   const params = await searchParams
-  const today = localStr(new Date())
+  // Oslo time, not the server's UTC clock -- see osloToday().
+  const today = osloToday()
   const date = resolveDate(params.dato, today)
   const parsedDate = new Date(date + 'T12:00:00')
   const windowFrom = localStr(addDays(parsedDate, -1))
   const windowTo = localStr(addDays(parsedDate, 1))
 
-  const [entries, assignments, confirmations, allCagesResult] =
+  const [entries, assignments, unassigned, allCagesResult] =
     await Promise.all([
       adminGetCheckinCheckoutByDate(date),
       getCageAssignments(windowFrom, windowTo),
-      getCageDayConfirmations(date),
+      // Not date-scoped server-side -- filtered to the selected day in the
+      // client. Fails soft: the warning box is a hint, not core data.
+      getUnassignedConfirmed().catch((err) => {
+        console.error('[burstatus] getUnassignedConfirmed', err)
+        return []
+      }),
       createClient().then((supabase) =>
         supabase
           .from('cages')
@@ -61,7 +70,7 @@ async function BurstatusLoader({
       initialDate={date}
       initialEntries={entries}
       initialAssignments={assignments}
-      initialConfirmations={confirmations}
+      initialUnassigned={unassigned}
       allCages={allCages}
     />
   )

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useCloseOnHide } from '@/lib/hooks/useCloseOnHide'
 import { useRouter } from 'next/navigation'
 import { format, parseISO } from 'date-fns'
 import { adminGetCheckinCheckoutLog } from '@/lib/admin/actions'
@@ -170,6 +171,13 @@ export default function CheckinCheckoutClient({
     null
   )
   const [detailOpen, setDetailOpen] = useState(false)
+  // Close every dialog on navigation -- see lib/hooks/useCloseOnHide.ts.
+  // An unsaved, half-ticked checklist is dropped, same as leaving the page.
+  useCloseOnHide(() => {
+    setDialogEntry(null)
+    setConfirmOpen(false)
+    setDetailOpen(false)
+  })
   const [loadingBookingId, setLoadingBookingId] = useState<string | null>(
     null
   )

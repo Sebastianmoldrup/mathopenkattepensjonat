@@ -6,6 +6,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { HideWhileInactive } from "@/components/ui/hide-while-inactive"
 
 function Dialog({
   ...props
@@ -43,7 +44,9 @@ function DialogOverlay({
         className
       )}
       {...props}
-    />
+    >
+      <HideWhileInactive />
+    </DialogPrimitive.Overlay>
   )
 }
 
@@ -71,6 +74,7 @@ function DialogContent({
         )}
         {...props}
       >
+        <HideWhileInactive />
         <div
           data-slot="dialog-body"
           className="grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain"

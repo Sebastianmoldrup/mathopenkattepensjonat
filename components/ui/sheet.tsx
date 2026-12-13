@@ -5,6 +5,7 @@ import { XIcon } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { HideWhileInactive } from "@/components/ui/hide-while-inactive"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -40,7 +41,9 @@ function SheetOverlay({
         className
       )}
       {...props}
-    />
+    >
+      <HideWhileInactive />
+    </SheetPrimitive.Overlay>
   )
 }
 
@@ -77,6 +80,7 @@ function SheetContent({
          * the inner div does, so the close button can't scroll away.
          * Safe-area padding is on the inner div so a caller's own padding
          * (e.g. p-0) can't override it. */}
+        <HideWhileInactive />
         <div
           data-slot="sheet-body"
           className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain pt-[var(--safe-top)] pb-[var(--safe-bottom)]"

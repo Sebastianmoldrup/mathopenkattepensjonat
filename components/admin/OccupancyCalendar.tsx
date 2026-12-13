@@ -3,6 +3,7 @@
 import { useMemo, useState, useCallback, useEffect } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
+import { useCloseOnHide } from '@/lib/hooks/useCloseOnHide'
 import {
   AdminBooking,
   CAGE_LABELS,
@@ -13,11 +14,11 @@ import {
 import {
   getCageAssignments,
   CageAssignment,
-  CageSection,
 } from '@/lib/admin/cageActions'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { BookingDetailDialog } from './BookingDetailDialog'
+import { CAGE_SECTION_LABELS, toGlobalCageLabel } from '@/lib/admin/cageLabels'
 import {
   ChevronLeft,
   ChevronRight,
@@ -27,37 +28,6 @@ import {
   Repeat,
   Banknote,
 } from 'lucide-react'
-
-// Physical cages are numbered globally 1-max across the whole building, not
-// restarting per section (confirmed by the owner: Standard 1-14, Senior &
-// Komfort 15-17, Suite 18-20, Utebur 21-27) -- this is purely a display
-// concern for staff walking the building, the underlying `cages` table
-// still stores per-section labels ("Suite 2") and numbers. Deliberately
-// NOT touching that table or burplassering's cage matching (which keys off
-// the raw label string) -- this offset is display-only, scoped to this
-// page, translating the label's trailing local number at render time.
-const CAGE_SECTION_OFFSET: Record<CageSection, number> = {
-  standard: 0,
-  senior_comfort: 14,
-  suite: 17,
-  outdoor: 20,
-}
-
-const CAGE_SECTION_LABELS: Record<CageSection, string> = {
-  standard: 'Standard',
-  senior_comfort: 'Senior & Komfort',
-  suite: 'Suite',
-  outdoor: 'Utebur',
-}
-
-// Cage labels are consistently "{Type} {N}" (e.g. "Suite 2") -- confirmed
-// against the live cages table. Falls back to the raw label if a label
-// ever doesn't match, rather than showing a wrong number.
-function toGlobalCageLabel(label: string, section: CageSection): string {
-  const match = label.match(/(\d+)\s*$/)
-  if (!match) return label
-  return `Bur ${Number(match[1]) + CAGE_SECTION_OFFSET[section]}`
-}
 
 const WEEKDAYS = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn']
 const MONTHS_NO = [
@@ -166,6 +136,8 @@ export function OccupancyCalendar({
     null
   )
   const [detailOpen, setDetailOpen] = useState(false)
+  // Close on navigation -- see lib/hooks/useCloseOnHide.ts
+  useCloseOnHide(() => setDetailOpen(false))
 
   function openBookingDetail(booking: AdminBooking) {
     setDetailBooking(booking)

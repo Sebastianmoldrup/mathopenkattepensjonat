@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useCloseOnHide } from '@/lib/hooks/useCloseOnHide'
 import {
   ColumnDef,
   Column,
@@ -108,6 +109,8 @@ export function UsersTable({ users }: UsersTableProps) {
   const [statusFilter, setStatusFilter] = useState<FilterValue>('all')
   const [selectedUser, setSelectedUser] = useState<AdminUser | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
+  // Close on navigation -- see lib/hooks/useCloseOnHide.ts
+  useCloseOnHide(() => setSheetOpen(false))
 
   const incompleteCount = useMemo(
     () => users.filter((u) => !u.profile_completed).length,

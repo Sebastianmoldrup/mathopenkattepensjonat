@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useCloseOnHide } from '@/lib/hooks/useCloseOnHide'
 import { useRouter } from 'next/navigation'
 import {
   ColumnDef,
@@ -92,6 +93,8 @@ export function BookingsTable({ bookings, mode = 'details' }: BookingsTableProps
     null
   )
   const [dialogOpen, setDialogOpen] = useState(false)
+  // Close on navigation -- see lib/hooks/useCloseOnHide.ts
+  useCloseOnHide(() => setDialogOpen(false))
   const router = useRouter()
 
   // Default to 'pending', but fall back to 'all' if no pending bookings

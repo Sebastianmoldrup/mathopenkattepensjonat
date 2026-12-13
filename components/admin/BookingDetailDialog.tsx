@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition, useEffect } from 'react'
+import { useCloseOnHide } from '@/lib/hooks/useCloseOnHide'
 import Image from 'next/image'
 import {
   Dialog,
@@ -138,6 +139,14 @@ export function BookingDetailDialog({
   const [pendingStatus, setPendingStatus] = useState<AdminBookingStatus | null>(
     null
   )
+  // The status-confirm dialog and cat sheet are separate dialog roots, so
+  // the parent closing this dialog doesn't close them -- reset them on
+  // navigation too. See lib/hooks/useCloseOnHide.ts.
+  useCloseOnHide(() => {
+    setPendingStatus(null)
+    setCatSheetOpen(false)
+    setConfirmDelete(false)
+  })
   const [currentStatus, setCurrentStatus] = useState<AdminBookingStatus>(
     booking?.status ?? 'pending'
   )

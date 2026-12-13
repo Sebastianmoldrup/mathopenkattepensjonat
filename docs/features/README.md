@@ -32,6 +32,7 @@ These docs are committed, so keep them free of customer data and secrets.
 
 | Feature | Status | Shipped | Migrations |
 |---|---|---|---|
+| [Burstatus chores view](burstatus-chores.md) | in-progress | – | – |
 | [Play dates (lekedager)](playdates.md) | proposed | – | 018 (planned) |
 | [Waitlist cleanup](waitlist-cleanup.md) | in-progress | – | 017 |
 | [Burplassering month picker](burplassering-month-picker.md) | shipped | `08cacd6` 2026-11-15 | – |
