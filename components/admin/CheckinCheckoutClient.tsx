@@ -521,7 +521,7 @@ export default function CheckinCheckoutClient({
           }
         }}
       >
-        <DialogContent className="max-h-[85vh] max-w-md overflow-y-auto">
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <ClipboardList className="h-4 w-4" />

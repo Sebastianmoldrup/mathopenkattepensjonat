@@ -223,7 +223,7 @@ export function AddCatDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Legg til katt</DialogTitle>
           <DialogDescription className="sr-only">

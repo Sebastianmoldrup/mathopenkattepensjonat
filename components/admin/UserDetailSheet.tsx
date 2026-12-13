@@ -140,7 +140,7 @@ export function UserDetailSheet({ user, open, onOpenChange }: UserDetailSheetPro
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent className="w-full sm:max-w-md">
         <SheetHeader>
           <SheetTitle>{fullName || 'Uten navn'}</SheetTitle>
           <SheetDescription>

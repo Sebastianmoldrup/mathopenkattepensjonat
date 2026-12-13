@@ -65,7 +65,7 @@ export default function MasonryGallery({ images }: MasonryGalleryProps) {
                 width={width}
                 height={height}
                 sizes={LIGHTBOX_SIZES}
-                className="block h-auto max-h-[85vh] w-auto max-w-[92vw] rounded-lg"
+                className="block h-auto max-h-[85dvh] w-auto max-w-[92vw] rounded-lg"
               />
 
               <DialogClose asChild>

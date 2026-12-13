@@ -131,6 +131,27 @@
   }
 }
 
+/* Overlay sizing for components/ui/dialog.tsx + sheet.tsx.
+ * dvh = the height actually visible right now (shrinks while the mobile
+ * browser's address bar/toolbar is showing), unlike vh, which is the
+ * height with the toolbar hidden -- a 90vh centered dialog is taller than
+ * the visible area on iOS, pushing its top edge (and close button) under
+ * the address bar. Safe-area insets keep clear of notches/home indicator;
+ * they're 0 unless the page opts in with viewport-fit=cover. Defined as
+ * variables so the Tailwind classes only reference var(--x) instead of
+ * nesting env() inside arbitrary calc() values. */
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* centered dialog: equal gap above/below, each >= 1rem + the larger inset */
+    --dialog-max-h: calc(
+      100dvh - 2rem - 2 * max(var(--safe-top), var(--safe-bottom))
+    );
+    --sheet-close-top: calc(var(--safe-top) + 1rem);
+  }
+}
+
 @layer utilities {
   .animate-fade-in {
     animation: fade-in 0.5s ease-out;

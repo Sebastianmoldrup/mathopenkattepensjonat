@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useCallback, useEffect } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import {
   AdminBooking,
   CAGE_LABELS,
@@ -16,6 +17,7 @@ import {
 } from '@/lib/admin/cageActions'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
+import { BookingDetailDialog } from './BookingDetailDialog'
 import {
   ChevronLeft,
   ChevronRight,
@@ -154,6 +156,28 @@ export function OccupancyCalendar({
   const [year, setYear] = useState(today.getFullYear())
   const [month, setMonth] = useState(today.getMonth())
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
+
+  // Same booking/profile popup as /admin/innsjekk (BookingDetailDialog with
+  // hideStatusActions). The calendar already holds full AdminBooking rows
+  // from adminGetAllBookings, so no extra fetch is needed to open it --
+  // unlike innsjekk, whose entries come from a narrower RPC.
+  const router = useRouter()
+  const [detailBooking, setDetailBooking] = useState<AdminBooking | null>(
+    null
+  )
+  const [detailOpen, setDetailOpen] = useState(false)
+
+  function openBookingDetail(booking: AdminBooking) {
+    setDetailBooking(booking)
+    setDetailOpen(true)
+  }
+
+  function closeBookingDetail(open: boolean) {
+    setDetailOpen(open)
+    // Re-fetch the server-rendered bookings list in case the admin edited
+    // or deleted the booking from the dialog.
+    if (!open) router.refresh()
+  }
 
   // Cage assignments (which specific physical cage, not just type) are
   // fetched scoped to the visible month and refetched on navigation --
@@ -469,9 +493,13 @@ export function OccupancyCalendar({
                 <div key={b.id} className="space-y-2.5 rounded-lg border p-3 text-sm sm:p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-medium">
+                      <button
+                        type="button"
+                        onClick={() => openBookingDetail(b)}
+                        className="text-left font-medium underline-offset-2 hover:underline"
+                      >
                         {b.user_first_name} {b.user_last_name}
-                      </p>
+                      </button>
                       <p className="text-xs text-muted-foreground">
                         {b.num_cats} katt{b.num_cats !== 1 ? 'er' : ''}
                       </p>
@@ -609,6 +637,14 @@ export function OccupancyCalendar({
           )}
         </div>
       )}
+
+      <BookingDetailDialog
+        booking={detailBooking}
+        open={detailOpen}
+        onOpenChange={closeBookingDetail}
+        onDeleted={() => closeBookingDetail(false)}
+        hideStatusActions
+      />
     </div>
   )
 }

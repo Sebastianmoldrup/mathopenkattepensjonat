@@ -346,7 +346,7 @@ export function BookingDetailDialog({
 
       {/* ── HOVED DIALOG ─────────────────────────────────────────────── */}
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-h-[92vh] max-w-3xl overflow-y-auto p-6">
+        <DialogContent className="max-w-3xl p-6">
           {/* Extra top/right room so the title+badge row doesn't crowd the
            * close button -- on narrow phone widths the default dialog
            * padding put them close enough to feel cramped. */}
@@ -645,8 +645,9 @@ export function BookingDetailDialog({
 
               <Separator />
 
-              {/* Two column layout */}
-              <div className="grid grid-cols-2 gap-6">
+              {/* One column on phones (two ~135px columns left the values
+               * ~25px wide, breaking them letter by letter), two from sm up */}
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="space-y-3">
                   <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     Bookingdetaljer
@@ -918,7 +919,7 @@ export function BookingDetailDialog({
 
       {/* ── CAT BEHAVIOR SHEET ───────────────────────────────────────── */}
       <Sheet open={catSheetOpen} onOpenChange={setCatSheetOpen}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+        <SheetContent className="w-full sm:max-w-lg">
           <SheetHeader className="pb-4">
             <SheetTitle className="flex items-center gap-3">
               {selectedCat?.cat_image_url ? (
@@ -1185,7 +1186,11 @@ function Row({
       <span className="w-20 shrink-0 text-xs text-muted-foreground">
         {label}
       </span>
-      <span className="break-all text-xs font-medium">{value}</span>
+      {/* break-words only splits what doesn't fit (long emails), instead of
+       * break-all splitting every word mid-letter */}
+      <span className="min-w-0 break-words text-sm font-medium sm:text-xs">
+        {value}
+      </span>
     </div>
   )
 }

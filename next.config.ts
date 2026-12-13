@@ -1,6 +1,17 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Dev server only (ignored by `next build` / production): lets a phone on
+  // the same Wi-Fi load the dev build via the machine's LAN IP
+  // (`pnpm dev -H 0.0.0.0`, then http://<ip>:3000). Without it Next.js
+  // blocks the dev scripts for any origin other than localhost, so the
+  // page renders as HTML but never becomes interactive. The IP is local to
+  // each developer, so it lives in .env.local (gitignored), e.g.
+  //   DEV_LAN_ORIGIN=192.168.1.23
+  // (`ipconfig getifaddr en0` on macOS). Unset = localhost only.
+  allowedDevOrigins: process.env.DEV_LAN_ORIGIN
+    ? [process.env.DEV_LAN_ORIGIN]
+    : [],
   images: {
     remotePatterns: [
       {

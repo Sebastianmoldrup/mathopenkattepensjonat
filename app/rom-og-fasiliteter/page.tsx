@@ -133,7 +133,7 @@ export default function Page() {
                       />
                     </button>
                   </DialogTrigger>
-                  <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+                  <DialogContent className="sm:max-w-3xl">
                     <DialogTitle className="text-center text-2xl font-semibold capitalize">
                       {cage.name}
                     </DialogTitle>

@@ -130,7 +130,7 @@ export function BookingDetailSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+      <SheetContent className="w-full sm:max-w-xl">
         <SheetHeader className="pb-2">
           <SheetTitle className="flex items-center gap-3">
             Booking
