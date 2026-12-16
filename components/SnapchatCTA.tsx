@@ -33,7 +33,7 @@ export function SnapchatCTA() {
           </h2>
           <p className="text-slate-600">
             Vi deler bilder og videoer av kattene hver dag på Snapchat. Har du
-            katt på opphold, ser du hvordan den har det mens du er borte.
+            katt på opphold, ser du hvordan den har det mens du er bortreist.
           </p>
           <p className="text-slate-600">
             Alle er hjertelig velkomne til å følge oss, også om du bare ønsker å
