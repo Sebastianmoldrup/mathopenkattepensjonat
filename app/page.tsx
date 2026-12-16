@@ -7,11 +7,13 @@ import { ResponsibilitySection } from '@/components/landing/ResponsibilitySectio
 import { PricingSection } from '@/components/landing/PricingSection'
 import { RecurringCareSection } from '@/components/landing/RecurringCareSection'
 import { ContactCTA } from '@/components/landing/ContactCTA'
+import { SnapchatCTA } from '@/components/SnapchatCTA'
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
+      <SnapchatCTA />
       <FeaturesGrid />
       <AboutSection />
       <PartnersSection />
