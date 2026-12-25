@@ -2,6 +2,28 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Workflow for change requests
+
+For any change request (feature, fix, refactor), work in two phases.
+
+**Phase 1: Before implementing**, reply with these headed sections:
+1. **Analysis**: the affected area: files, components, server actions, DB tables/RLS, and how data flows through them today.
+2. **Suggested change**: the concrete approach (which files change and how). If there are real alternatives, give them with trade-offs and a recommendation.
+3. **Things to consider**: what the request doesn't mention but the change touches: other callers, admin vs. customer views, emails, PDF exports, sessionStorage wizard state, migrations, the docs in `docs/features/`.
+4. **Edge cases & possible errors**: inputs, states and failures that could break, e.g. date/timezone (CEST), season boundaries, empty/null data, concurrent bookings, RLS denials, failed email sends, mobile layout.
+
+For non-trivial changes, stop after Phase 1 and wait for a go-ahead. For trivial changes (typos, one-line fixes, copy tweaks), keep Phase 1 to a couple of lines and go ahead.
+
+**Phase 2: After implementing**, end with:
+1. **Diff summary**: a short text overview per file, e.g.
+   ```
+   lib/booking/pricing.ts    + minimum 2-day floor applied before discount
+   components/booking/X.tsx  ~ show floor note in summary step
+   docs/features/foo.md      ~ status → done, decisions updated
+   ```
+   (`+` added, `~` changed, `-` removed). Mention anything left undone or unverified (e.g. lint/build not run, migration not applied).
+2. **Suggested commit message**: in a single code block so it copies cleanly. Use Conventional Commits like the existing history (`feat(scope): …`, `fix(scope): …`, `docs: …`). Keep it as short as possible: a subject line, plus at most 2–3 short sentences of body only if needed. No `Co-Authored-By` line. Suggest only; don't commit unless asked.
+
 ## Commands
 
 ```bash
