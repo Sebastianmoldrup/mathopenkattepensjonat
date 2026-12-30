@@ -133,12 +133,13 @@ const Page = () => {
               Søndag: {formatRange(OPENING_HOURS.low.sunday)}
             </p>
             <p className="mt-4 leading-relaxed text-slate-700">
-              Høysesong (åpent alle dager):
+              Høysesong:
               <br />
               Man–fre: {formatRange(OPENING_HOURS.high.weekday)}
               <br />
-              Lør–søn:{' '}
-              {formatRange(OPENING_HOURS.high.saturday ?? OPENING_HOURS.high.sunday)}
+              Lørdag: Stengt
+              <br />
+              Søndag: {formatRange(OPENING_HOURS.high.sunday)}
             </p>
             <p className="mt-4 leading-relaxed text-slate-700">
               Andre tidspunkt kun etter avtale.

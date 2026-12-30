@@ -183,10 +183,10 @@ export default function Page() {
                 <span className="font-medium text-foreground">Innsjekk</span>{' '}
                 – du leverer katten i innsjekksvinduet (lavsesong: man–fre{' '}
                 {formatRange(OPENING_HOURS.low.weekday)}, søndag{' '}
-                {formatRange(OPENING_HOURS.low.sunday)}. Høysesong, åpent alle
-                dager: man–fre {formatRange(OPENING_HOURS.high.weekday)}, lør–søn{' '}
-                {formatRange(OPENING_HOURS.high.saturday ?? OPENING_HOURS.high.sunday)}
-                ). Vi tar imot, sjekker vaksinasjonskort og noterer alt vi
+                {formatRange(OPENING_HOURS.low.sunday)}. Høysesong: man–fre{' '}
+                {formatRange(OPENING_HOURS.high.weekday)}, søndag{' '}
+                {formatRange(OPENING_HOURS.high.sunday)}. Lørdag stengt hele
+                året). Vi tar imot, sjekker vaksinasjonskort og noterer alt vi
                 trenger å vite.
               </span>
             </li>

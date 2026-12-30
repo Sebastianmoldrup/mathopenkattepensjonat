@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { MapPin, Phone, Mail, Clock, FileText, Shield } from 'lucide-react'
+import { formatSeasonSummary } from '@/lib/booking/hours'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -102,9 +103,11 @@ const Footer = () => {
                 <li className="flex items-start gap-3">
                   <Clock size={16} className="mt-0.5 text-slate-500" />
                   <span>
-                    Telefontid:
+                    Telefontid (lik åpningstid):
                     <br />
-                    11:00–12:00 og 17:00–20:00
+                    Lavsesong: {formatSeasonSummary('low')}
+                    <br />
+                    Høysesong: {formatSeasonSummary('high')}
                   </span>
                 </li>
               </ul>

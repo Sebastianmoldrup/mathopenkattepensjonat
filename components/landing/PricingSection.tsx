@@ -117,16 +117,14 @@ export function PricingSection() {
                     </div>
                     <div>
                       <p className="text-sm font-medium text-slate-900">
-                        Høysesong (åpent alle dager)
+                        Høysesong
                       </p>
                       <p className="text-sm text-slate-600">
                         Man–fre kl. {formatRange(OPENING_HOURS.high.weekday)}
                       </p>
+                      <p className="text-sm text-slate-600">Lørdag: Stengt</p>
                       <p className="text-sm text-slate-600">
-                        Lør–søn kl.{' '}
-                        {formatRange(
-                          OPENING_HOURS.high.saturday ?? OPENING_HOURS.high.sunday
-                        )}
+                        Søndag kl. {formatRange(OPENING_HOURS.high.sunday)}
                       </p>
                     </div>
                     <p className="text-sm text-slate-500">

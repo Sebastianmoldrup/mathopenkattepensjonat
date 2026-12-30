@@ -168,14 +168,9 @@ export default function Page() {
               <p>Lavsesong – man–fre: {formatRange(OPENING_HOURS.low.weekday)}</p>
               <p>Lavsesong – lørdag: Stengt</p>
               <p>Lavsesong – søndag: {formatRange(OPENING_HOURS.low.sunday)}</p>
-              <p>
-                Høysesong (åpent alle dager) – man–fre:{' '}
-                {formatRange(OPENING_HOURS.high.weekday)}
-              </p>
-              <p>
-                Høysesong – lør–søn:{' '}
-                {formatRange(OPENING_HOURS.high.saturday ?? OPENING_HOURS.high.sunday)}
-              </p>
+              <p>Høysesong – man–fre: {formatRange(OPENING_HOURS.high.weekday)}</p>
+              <p>Høysesong – lørdag: Stengt</p>
+              <p>Høysesong – søndag: {formatRange(OPENING_HOURS.high.sunday)}</p>
               <p>Andre tidspunkt: Kun etter avtale</p>
             </div>
             <div>

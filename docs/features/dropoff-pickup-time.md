@@ -2,7 +2,7 @@
 title: Drop-off / pickup time
 status: shipped
 created: 2026-09-07
-updated: 2026-11-15
+updated: 2026-12-25
 branch: –
 commits: [9f56182, ba7593f, 273c800]
 migrations: ["009", "011", "013", "015"]
@@ -46,6 +46,12 @@ bookings only stored dates, so staff didn't know when people would arrive.
 - Min side: the time is shown under the date on booking cards.
 
 ## Decisions
+- 2026-12-25 – New hours from the owner: high season is weekdays 18:30–20:00, Saturday closed,
+  Sunday 19:00–20:00 (low season unchanged). Saturday is now closed all year. Christmas follows
+  ordinary high-season hours (the old `isChristmasPeriod` low-hours exception is removed).
+  `isClosedSaturday` is derived from `OPENING_HOURS`. Phone hours now equal opening hours
+  (Footer/ContactCTA via `formatSeasonSummary`; the old 11:00–12:00 window is gone). Existing
+  bookings keep their stored times, which are not re-validated against the new hours.
 - 2026-09-07 – No slot capacity. No customer self-edit. Admin can free-type a time
   ("Andre tidspunkt: kun etter avtale").
 - 2026-09-13 – Times are **mandatory** in the wizard, not optional.
@@ -65,3 +71,4 @@ bookings only stored dates, so staff didn't know when people would arrive.
 - 2026-09-13 – shipped (`9f56182`)
 - 2026-09-14 – admin RLS fix, Merk alt in the live component (`ba7593f`)
 - 2026-09-27 – times on innsjekk/utsjekk (`273c800`)
+- 2026-12-25 – new high-season hours, Saturday closed all year, Christmas exception removed, phone hours follow opening hours

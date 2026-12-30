@@ -473,7 +473,7 @@ export function DateRangeSelection({
       {closedSaturdayNotice && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-800">
           <span className="font-medium">Vi er stengt på lørdager</span>{' '}
-          for inn- og utsjekk denne perioden. Velg fredag eller søndag i stedet.
+          for inn- og utsjekk. Velg fredag eller søndag i stedet.
         </div>
       )}
 

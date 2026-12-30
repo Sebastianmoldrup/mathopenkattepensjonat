@@ -1,23 +1,17 @@
 import { Booking, BookingWithCats, CageType, CAGE_CONFIGS } from './types'
-import { getSeason } from './pricing'
-import { isChristmasPeriod } from './hours'
+import { getOpeningHoursForDate } from './hours'
 
-// ─── Saturday closure outside high season ──────────────────────────────────────
+// ─── Closed check-in/check-out days ───────────────────────────────────────────
 
 /**
- * Saturdays are closed for check-in and check-out in low season, and during
- * Christmas -- Christmas is priced as high season but deliberately uses the
- * ordinary (low season) opening hours (see the comment on isChristmasPeriod
- * in hours.ts), so its Saturdays need to be blocked the same way a low-season
- * Saturday is, or the calendar would let someone pick a check-in day that
- * getOpeningHoursForDate then reports as closed all day. A low-season
- * Saturday can still be part of a stay (e.g. a Thursday-to-Monday booking)
- * -- it just can't be the arrival or departure day.
+ * True when the date can't be an arrival or departure day because
+ * OPENING_HOURS has no window for it (currently every Saturday, all year).
+ * Such a day can still be part of a stay (e.g. a Thursday-to-Monday booking).
+ * Derived from getOpeningHoursForDate so the calendar and the time picker
+ * can never disagree about which days are closed.
  */
 export function isClosedSaturday(date: Date): boolean {
-  return (
-    date.getDay() === 6 && (getSeason(date) === 'low' || isChristmasPeriod(date))
-  )
+  return date.getDay() === 6 && getOpeningHoursForDate(date) === null
 }
 
 // ─── Count cages used on a specific date ──────────────────────────────────────

@@ -126,10 +126,9 @@ export default function Page() {
           <p className="mt-3 text-muted-foreground">
             <strong className="text-foreground">Inn- og utsjekktider:</strong>{' '}
             Lavsesong: man–fre {formatRange(OPENING_HOURS.low.weekday)}, lørdag
-            stengt, søndag {formatRange(OPENING_HOURS.low.sunday)}. Høysesong
-            (åpent alle dager): man–fre {formatRange(OPENING_HOURS.high.weekday)},
-            lør–søn{' '}
-            {formatRange(OPENING_HOURS.high.saturday ?? OPENING_HOURS.high.sunday)}.
+            stengt, søndag {formatRange(OPENING_HOURS.low.sunday)}. Høysesong:
+            man–fre {formatRange(OPENING_HOURS.high.weekday)}, lørdag stengt,
+            søndag {formatRange(OPENING_HOURS.high.sunday)}.
             Andre tidspunkt etter avtale.
           </p>
         </section>

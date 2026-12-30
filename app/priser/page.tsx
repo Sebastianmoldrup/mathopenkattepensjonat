@@ -264,14 +264,10 @@ export default function Page() {
           </div>
 
           <div className="text-muted-foreground">
-            <p className="mb-1 font-medium text-foreground">
-              Høysesong (åpent alle dager)
-            </p>
+            <p className="mb-1 font-medium text-foreground">Høysesong</p>
             <p>Man–fre: {formatRange(OPENING_HOURS.high.weekday)}</p>
-            <p>
-              Lør–søn:{' '}
-              {formatRange(OPENING_HOURS.high.saturday ?? OPENING_HOURS.high.sunday)}
-            </p>
+            <p>Lørdag: Stengt</p>
+            <p>Søndag: {formatRange(OPENING_HOURS.high.sunday)}</p>
           </div>
 
           <p className="text-muted-foreground">Andre tidspunkt: Kun etter avtale</p>
