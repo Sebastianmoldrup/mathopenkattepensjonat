@@ -1,10 +1,10 @@
 ---
 title: Burstatus as a daily chores view
-status: in-progress
+status: shipped
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 branch: feat/burstatus-chores
-commits: []
+commits: [91d64e9]
 migrations: []
 ---
 

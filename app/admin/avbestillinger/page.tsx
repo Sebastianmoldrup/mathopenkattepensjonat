@@ -1,11 +1,11 @@
 import { Suspense } from 'react'
-import { adminGetCancellations } from '@/lib/admin/actions'
+import { adminGetCancellationList } from '@/lib/admin/cancellationActions'
 import { AvbestillingerContent } from '@/components/admin/AvbestillingerContent'
 import { Loader2 } from 'lucide-react'
 
 async function CancellationsData() {
-  const entries = await adminGetCancellations()
-  return <AvbestillingerContent entries={entries} />
+  const { entries, error } = await adminGetCancellationList()
+  return <AvbestillingerContent entries={entries} loadError={error} />
 }
 
 export default function AvbestillingerPage() {
@@ -16,8 +16,7 @@ export default function AvbestillingerPage() {
           Avbestillinger
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Oversikt over avbestilte bookinger, gebyrstatus og utestående
-          betalinger.
+          Avbestillinger gruppert etter dagen de ble avbestilt, nyeste først.
         </p>
       </div>
       <Suspense

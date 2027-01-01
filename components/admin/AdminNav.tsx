@@ -19,6 +19,7 @@ import {
   AlertTriangle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useTodayCancellationCount } from '@/lib/hooks/useTodayCancellationCount'
 
 export type AdminNavItem = {
   href: string
@@ -78,6 +79,8 @@ function isItemActive(pathname: string, item: AdminNavItem): boolean {
 
 export function AdminNavLinks({ onNavigateAction }: { onNavigateAction?: () => void }) {
   const pathname = usePathname()
+  const cancelledToday = useTodayCancellationCount()
+  const badges: Record<string, number> = { '/admin/avbestillinger': cancelledToday }
   return (
     <nav className="flex-1 space-y-4 px-3 py-4">
       {NAV_GROUPS.map((group, i) => (
@@ -103,6 +106,14 @@ export function AdminNavLinks({ onNavigateAction }: { onNavigateAction?: () => v
               >
                 <item.icon className="h-4 w-4 shrink-0" />
                 {item.label}
+                {(badges[item.href] ?? 0) > 0 && (
+                  <span
+                    className="ml-auto rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white"
+                    aria-label={`${badges[item.href]} i dag`}
+                  >
+                    {badges[item.href]}
+                  </span>
+                )}
               </Link>
             )
           })}

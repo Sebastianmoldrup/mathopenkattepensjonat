@@ -6,6 +6,7 @@ import { BedDouble, LogIn, ClipboardCheck, Menu, PawPrint } from 'lucide-react'
 import { AdminNavLinks } from './AdminNav'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
+import { useTodayCancellationCount } from '@/lib/hooks/useTodayCancellationCount'
 
 // Only the tasks staff actually do on a phone at the cages, day to day.
 // Everything else (bookings, users, HMS, etc.) lives behind "Mer".
@@ -18,6 +19,7 @@ const MOBILE_TABS = [
 export function AdminMobileNav() {
   const pathname = usePathname()
   const [moreOpen, setMoreOpen] = useState(false)
+  const cancelledToday = useTodayCancellationCount()
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
@@ -41,7 +43,15 @@ export function AdminMobileNav() {
         onClick={() => setMoreOpen(true)}
         className="flex flex-1 flex-col items-center gap-1 py-2.5 text-xs font-medium text-muted-foreground transition-colors"
       >
-        <Menu className="h-5 w-5" />
+        <span className="relative">
+          <Menu className="h-5 w-5" />
+          {cancelledToday > 0 && (
+            <span
+              className="absolute -right-1.5 -top-1 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-card"
+              aria-label={`${cancelledToday} avbestillinger i dag`}
+            />
+          )}
+        </span>
         Mer
       </button>
 
