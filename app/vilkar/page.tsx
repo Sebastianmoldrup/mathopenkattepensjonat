@@ -141,9 +141,6 @@ const Page = () => {
               <br />
               Søndag: {formatRange(OPENING_HOURS.high.sunday)}
             </p>
-            <p className="mt-4 leading-relaxed text-slate-700">
-              Andre tidspunkt kun etter avtale.
-            </p>
           </div>
 
           {/* 8 */}

@@ -153,7 +153,6 @@ export default function Page() {
               <p>Høysesong – man–fre: {formatRange(OPENING_HOURS.high.weekday)}</p>
               <p>Høysesong – lørdag: stengt</p>
               <p>Høysesong – søndag: {formatRange(OPENING_HOURS.high.sunday)}</p>
-              <p>Andre tidspunkt etter avtale</p>
             </div>
             <div>
               <p className="mb-1 font-medium text-foreground">Priser</p>

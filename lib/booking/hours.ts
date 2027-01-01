@@ -61,6 +61,14 @@ export function getOpeningHoursForDate(date: Date): TimeRange | null {
   return hours.weekday
 }
 
+/** True if `time` (HH:mm) is one of the bookable 15-minute slots on `date`.
+ * Used server-side by createBooking and to drop stale wizard times. */
+export function isValidSlot(date: Date, time: string | null | undefined): boolean {
+  if (!time) return false
+  const range = getOpeningHoursForDate(date)
+  return range !== null && generateSlots(range).includes(time)
+}
+
 export function isOpenOnDate(date: Date): boolean {
   return getOpeningHoursForDate(date) !== null
 }

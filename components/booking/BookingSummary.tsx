@@ -25,9 +25,8 @@ interface BookingSummaryProps {
   bookings: Booking[]
   wantsOutdoorCage: boolean
   waitlistRequested: boolean
-  checkinTime: string | null
-  checkoutTime: string | null
-  timeNotes: string
+  checkinTime: string
+  checkoutTime: string
   onInstructionsChange: (v: string) => void
   onOutdoorCageChange: (v: boolean) => void
   onWaitlistChange: (v: boolean) => void
@@ -56,7 +55,6 @@ export function BookingSummary({
   waitlistRequested,
   checkinTime,
   checkoutTime,
-  timeNotes,
   onInstructionsChange,
   onOutdoorCageChange,
   onWaitlistChange,
@@ -99,9 +97,8 @@ export function BookingSummary({
         specialInstructions: specialInstructions || undefined,
         wantsOutdoorCage,
         waitlistRequested,
-        checkinTime: checkinTime ?? undefined,
-        checkoutTime: checkoutTime ?? undefined,
-        timeNotes: timeNotes || undefined,
+        checkinTime,
+        checkoutTime,
         expectedPrice: breakdown.totalPrice,
         userEmail,
         userFirstName: userFirstName,
@@ -141,14 +138,14 @@ export function BookingSummary({
             <p className="text-xs text-muted-foreground">Innsjekk</p>
             <p className="text-sm font-semibold">
               {formatDateNO(dateFromDate)}
-              {checkinTime && ` kl. ${checkinTime}`}
+              {` kl. ${checkinTime}`}
             </p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Utsjekk</p>
             <p className="text-sm font-semibold">
               {formatDateNO(dateToDate)}
-              {checkoutTime && ` kl. ${checkoutTime}`}
+              {` kl. ${checkoutTime}`}
             </p>
           </div>
           <div>
@@ -161,14 +158,6 @@ export function BookingSummary({
           </div>
         </div>
 
-        {timeNotes && (
-          <div className="p-4">
-            <p className="mb-1 text-xs text-muted-foreground">
-              Kommentar om tidspunkt
-            </p>
-            <p className="text-sm">{timeNotes}</p>
-          </div>
-        )}
 
         {/* Cats */}
         <div className="p-4">

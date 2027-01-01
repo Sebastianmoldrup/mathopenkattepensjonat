@@ -510,9 +510,8 @@ export function BookingDetailDialog({
 
                   {/* Drop-off / pickup time -- grid of suggested slots for
                       the (possibly just-edited above) dates, plus a manual
-                      override input since staff sometimes need an
-                      off-grid time ("Andre tidspunkt: Kun etter avtale" is
-                      already promised on the marketing pages). */}
+                      override input for off-grid exceptions staff agree to
+                      directly (customers can only pick grid slots). */}
                   <div className="space-y-3 border-t pt-3">
                     <p className="text-xs font-medium text-muted-foreground">
                       Leverings- og hentetidspunkt

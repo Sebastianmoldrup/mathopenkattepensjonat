@@ -131,9 +131,6 @@ export function PricingSection() {
                         Søndag kl. {formatRange(OPENING_HOURS.high.sunday)}
                       </p>
                     </div>
-                    <p className="text-sm text-slate-500">
-                      Andre tidspunkt kun etter avtale
-                    </p>
                   </div>
                 </div>
               </div>

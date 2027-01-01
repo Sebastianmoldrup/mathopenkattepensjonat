@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { formatDateNO, parseDateStr } from '@/lib/booking/pricing'
 import {
   formatRange,
@@ -8,18 +7,20 @@ import {
   getOpeningHoursForDate,
 } from '@/lib/booking/hours'
 import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
+
+// Pure slot selection: customers pick a 15-minute slot inside opening hours
+// for both check-in and check-out. No "none of these fit" option and no
+// free-text time wishes -- exceptions are arranged with staff directly, and
+// admin can still set any time in BookingDetailDialog.
 
 interface TimeSelectionProps {
   dateFrom: string
   dateTo: string
   checkinTime: string | null
   checkoutTime: string | null
-  timeNotes: string
   onCheckinTimeChange: (time: string | null) => void
   onCheckoutTimeChange: (time: string | null) => void
-  onNotesChange: (notes: string) => void
   onNext: () => void
   onBack: () => void
 }
@@ -28,29 +29,26 @@ function SlotGrid({
   label,
   date,
   selected,
-  noneSelected,
   onSelectSlot,
-  onToggleNone,
 }: {
   label: string
   date: Date
   selected: string | null
-  noneSelected: boolean
   onSelectSlot: (slot: string) => void
-  onToggleNone: () => void
 }) {
   const range = getOpeningHoursForDate(date)
 
   if (!range) {
-    // Shouldn't happen -- low-season Saturdays are already blocked as
-    // check-in/check-out days -- but a slot grid needs to degrade
-    // gracefully rather than render empty if it ever does.
+    // Shouldn't happen -- closed days (Saturdays) are already blocked as
+    // check-in/check-out days in the calendar -- but degrade gracefully.
     return (
       <div className="space-y-2">
         <p className="text-sm font-medium">
           {label} · {formatDateNO(date)}
         </p>
-        <p className="text-sm text-muted-foreground">Stengt denne dagen.</p>
+        <p className="text-sm text-muted-foreground">
+          Stengt denne dagen. Gå tilbake og velg en annen dato.
+        </p>
       </div>
     )
   }
@@ -71,6 +69,7 @@ function SlotGrid({
             key={slot}
             type="button"
             onClick={() => onSelectSlot(slot)}
+            aria-pressed={selected === slot}
             className={cn(
               'rounded-lg border px-3 py-1.5 text-sm transition-colors',
               selected === slot
@@ -81,18 +80,6 @@ function SlotGrid({
             {slot}
           </button>
         ))}
-        <button
-          type="button"
-          onClick={onToggleNone}
-          className={cn(
-            'rounded-lg border px-3 py-1.5 text-sm transition-colors',
-            noneSelected
-              ? 'border-primary bg-primary/10 text-primary'
-              : 'border-dashed border-border text-muted-foreground hover:bg-muted/50'
-          )}
-        >
-          Ingen av disse passer
-        </button>
       </div>
     </div>
   )
@@ -103,46 +90,15 @@ export function TimeSelection({
   dateTo,
   checkinTime,
   checkoutTime,
-  timeNotes,
   onCheckinTimeChange,
   onCheckoutTimeChange,
-  onNotesChange,
   onNext,
   onBack,
 }: TimeSelectionProps) {
   const dateFromDate = parseDateStr(dateFrom)
   const dateToDate = parseDateStr(dateTo)
-  // "Ingen av disse passer" is a real, required choice now (not just a UI
-  // nudge) -- tracked locally rather than persisted, since checkin/
-  // checkoutTime staying null already means the same thing in the DB either
-  // way; this only exists so we can tell "explicitly said none work" apart
-  // from "hasn't answered yet" for the required-field check below.
-  const [checkinNone, setCheckinNone] = useState(false)
-  const [checkoutNone, setCheckoutNone] = useState(false)
 
-  function selectCheckinSlot(slot: string) {
-    setCheckinNone(false)
-    onCheckinTimeChange(checkinTime === slot ? null : slot)
-  }
-
-  function toggleCheckinNone() {
-    onCheckinTimeChange(null)
-    setCheckinNone((v) => !v)
-  }
-
-  function selectCheckoutSlot(slot: string) {
-    setCheckoutNone(false)
-    onCheckoutTimeChange(checkoutTime === slot ? null : slot)
-  }
-
-  function toggleCheckoutNone() {
-    onCheckoutTimeChange(null)
-    setCheckoutNone((v) => !v)
-  }
-
-  const checkinAnswered = checkinTime !== null || checkinNone
-  const checkoutAnswered = checkoutTime !== null || checkoutNone
-  const canProceed = checkinAnswered && checkoutAnswered
+  const canProceed = checkinTime !== null && checkoutTime !== null
 
   return (
     <div className="space-y-6">
@@ -151,8 +107,7 @@ export function TimeSelection({
           Leverings- og hentetidspunkt
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Levering/henting utenom åpningstid kan avtales ved forespørsel, men
-          vi kan ikke alltid imøtekomme ønsket.
+          Velg når du leverer og henter katten innenfor åpningstiden.
         </p>
       </div>
 
@@ -160,37 +115,19 @@ export function TimeSelection({
         label="Innsjekk"
         date={dateFromDate}
         selected={checkinTime}
-        noneSelected={checkinNone}
-        onSelectSlot={selectCheckinSlot}
-        onToggleNone={toggleCheckinNone}
+        onSelectSlot={(slot) =>
+          onCheckinTimeChange(checkinTime === slot ? null : slot)
+        }
       />
 
       <SlotGrid
         label="Utsjekk"
         date={dateToDate}
         selected={checkoutTime}
-        noneSelected={checkoutNone}
-        onSelectSlot={selectCheckoutSlot}
-        onToggleNone={toggleCheckoutNone}
+        onSelectSlot={(slot) =>
+          onCheckoutTimeChange(checkoutTime === slot ? null : slot)
+        }
       />
-
-      <div className="space-y-2">
-        <label className="text-sm font-medium">
-          Kommentar om tidspunkt{' '}
-          {(checkinNone || checkoutNone) && (
-            <span className="font-normal text-amber-600">
-              — fortell oss gjerne når som passer bedre
-            </span>
-          )}
-        </label>
-        <Textarea
-          value={timeNotes}
-          onChange={(e) => onNotesChange(e.target.value)}
-          placeholder="F.eks. ønsket klokkeslett utenom listen over, eller annen info..."
-          rows={3}
-          className="resize-none"
-        />
-      </div>
 
       <div className="flex justify-between pt-2">
         <Button variant="outline" onClick={onBack}>

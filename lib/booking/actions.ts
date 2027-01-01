@@ -3,6 +3,7 @@ import { createClient as createServerClient } from '@/lib/supabase/server'
 import { Booking, BookingWithCats, Cat } from './types'
 import { calculatePriceBreakdown, parseDateStr } from './pricing'
 import { isClosedSaturday } from './availability'
+import { isValidSlot } from './hours'
 
 // ─── User ─────────────────────────────────────────────────────────────────────
 
@@ -133,9 +134,8 @@ export interface CreateBookingPayload {
   specialInstructions?: string
   wantsOutdoorCage?: boolean
   waitlistRequested?: boolean
-  checkinTime?: string
-  checkoutTime?: string
-  timeNotes?: string
+  checkinTime: string // HH:mm, must be a bookable slot on dateFrom
+  checkoutTime: string // HH:mm, must be a bookable slot on dateTo
   // The total the customer was shown. Compared, never stored -- the stored
   // price is always the server's own calculation below.
   expectedPrice: number
@@ -157,6 +157,18 @@ export async function createBooking(
   ) {
     throw new Error(
       'Vi er stengt på lørdager for inn- og utsjekk. Velg fredag eller søndag i stedet.'
+    )
+  }
+
+  // Check-in/check-out time must be one of the 15-minute slots inside
+  // opening hours -- the wizard only offers those, but the action is
+  // callable directly (and an old tab could still send a missing time).
+  if (
+    !isValidSlot(parseDateStr(payload.dateFrom), payload.checkinTime) ||
+    !isValidSlot(parseDateStr(payload.dateTo), payload.checkoutTime)
+  ) {
+    throw new Error(
+      'Velg inn- og utsjekktidspunkt innenfor åpningstiden. Gå tilbake til steget «Tidspunkt».'
     )
   }
 
@@ -246,7 +258,9 @@ export async function createBooking(
       p_waitlist_requested: payload.waitlistRequested ?? false,
       p_checkin_time: payload.checkinTime ?? null,
       p_checkout_time: payload.checkoutTime ?? null,
-      p_time_notes: payload.timeNotes ?? null,
+      // Customers no longer send time notes; the column stays for old
+      // bookings and admin edits.
+      p_time_notes: null,
     }
   )
 

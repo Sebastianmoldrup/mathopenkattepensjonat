@@ -22,7 +22,6 @@ export interface AuthedWizardState {
   waitlistRequested: boolean
   checkinTime: string | null
   checkoutTime: string | null
-  timeNotes: string
 }
 
 export const GUEST_DEFAULTS: GuestWizardState = {
@@ -46,7 +45,6 @@ export const AUTHED_DEFAULTS: AuthedWizardState = {
   waitlistRequested: false,
   checkinTime: null,
   checkoutTime: null,
-  timeNotes: '',
 }
 
 function safeGet<T>(key: string, defaults: T): T {

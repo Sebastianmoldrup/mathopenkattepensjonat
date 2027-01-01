@@ -269,8 +269,6 @@ export default function Page() {
             <p>Lørdag: Stengt</p>
             <p>Søndag: {formatRange(OPENING_HOURS.high.sunday)}</p>
           </div>
-
-          <p className="text-muted-foreground">Andre tidspunkt: Kun etter avtale</p>
         </div>
       </section>
 

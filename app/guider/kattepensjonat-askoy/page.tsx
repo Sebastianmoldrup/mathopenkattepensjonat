@@ -134,7 +134,6 @@ export default function Page() {
             stengt, søndag {formatRange(OPENING_HOURS.low.sunday)}. Høysesong:
             man–fre {formatRange(OPENING_HOURS.high.weekday)}, lørdag stengt,
             søndag {formatRange(OPENING_HOURS.high.sunday)}.
-            Andre tidspunkt etter avtale.
           </p>
         </section>
 

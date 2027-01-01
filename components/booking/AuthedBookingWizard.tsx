@@ -14,6 +14,8 @@ import { CageSelection } from './CageSelection'
 import { TimeSelection } from './TimeSelection'
 import { BookingSummary } from './BookingSummary'
 import { StepIndicator } from './StepIndicator'
+import { isValidSlot } from '@/lib/booking/hours'
+import { parseDateStr } from '@/lib/booking/pricing'
 
 const STEPS = [
   { key: 'cats', label: 'Katter' },
@@ -53,6 +55,16 @@ export function AuthedBookingWizard({
         validIds.includes(id)
       )
     }
+
+    // Saved state can predate an opening-hours change, or come from the old
+    // "Ingen av disse passer" flow (no time chosen): drop any time that isn't
+    // a real slot, and send the customer back to the time step if needed.
+    if (saved.dateFrom && !isValidSlot(parseDateStr(saved.dateFrom), saved.checkinTime))
+      saved.checkinTime = null
+    if (saved.dateTo && !isValidSlot(parseDateStr(saved.dateTo), saved.checkoutTime))
+      saved.checkoutTime = null
+    if (saved.step === 'summary' && (!saved.checkinTime || !saved.checkoutTime))
+      saved.step = 'time'
 
     setState(saved)
     setHydrated(true)
@@ -167,10 +179,8 @@ export function AuthedBookingWizard({
             dateTo={state.dateTo}
             checkinTime={state.checkinTime}
             checkoutTime={state.checkoutTime}
-            timeNotes={state.timeNotes}
             onCheckinTimeChange={(v) => update({ checkinTime: v })}
             onCheckoutTimeChange={(v) => update({ checkoutTime: v })}
-            onNotesChange={(v) => update({ timeNotes: v })}
             onNext={() => goTo('summary')}
             onBack={() => goTo('cage')}
           />
@@ -180,7 +190,9 @@ export function AuthedBookingWizard({
         {state.step === 'summary' &&
           state.dateFrom &&
           state.dateTo &&
-          state.cageType && (
+          state.cageType &&
+          state.checkinTime &&
+          state.checkoutTime && (
             <BookingSummary
               userId={userId}
               selectedCats={selectedCats}
@@ -195,7 +207,6 @@ export function AuthedBookingWizard({
               waitlistRequested={state.waitlistRequested}
               checkinTime={state.checkinTime}
               checkoutTime={state.checkoutTime}
-              timeNotes={state.timeNotes}
               onInstructionsChange={(v) => update({ specialInstructions: v })}
               onOutdoorCageChange={(v) => update({ wantsOutdoorCage: v })}
               onWaitlistChange={(v) => update({ waitlistRequested: v })}
