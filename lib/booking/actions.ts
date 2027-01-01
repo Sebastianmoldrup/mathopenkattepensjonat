@@ -136,6 +136,9 @@ export interface CreateBookingPayload {
   checkinTime?: string
   checkoutTime?: string
   timeNotes?: string
+  // The total the customer was shown. Compared, never stored -- the stored
+  // price is always the server's own calculation below.
+  expectedPrice: number
   userEmail: string
   userFirstName: string
 }
@@ -197,9 +200,8 @@ export async function createBooking(
   // client -- calculatePriceBreakdown's version lookup (getActivePricing)
   // defaults to "now", so this uses the SERVER's clock to decide which
   // price list applies, not whatever the browser had cached on page load.
-  // That matters specifically for the rare case of a customer submitting
-  // right as a scheduled price change takes effect: the server's answer
-  // is authoritative, not the client's.
+  // The price version is picked by booking date (when this runs), not by
+  // the stay's dates.
   const breakdown = calculatePriceBreakdown(
     payload.cageType,
     payload.cageCount,
@@ -207,6 +209,25 @@ export async function createBooking(
     payload.dateFrom,
     payload.dateTo
   )
+
+  // Refuse to save a price the customer wasn't shown: a tab opened before a
+  // price change (or before a deploy) quotes with the old code/prices while
+  // this server uses the new ones. Missing expectedPrice = client code older
+  // than this check, so it's treated the same way.
+  if (
+    typeof payload.expectedPrice !== 'number' ||
+    payload.expectedPrice !== breakdown.totalPrice
+  ) {
+    // A client whose own clock is wrong would also land here on every try
+    // (it picks the price version by its local "now"), hence the contact hint.
+    console.error('[createBooking] price mismatch', {
+      expected: payload.expectedPrice,
+      actual: breakdown.totalPrice,
+    })
+    throw new Error(
+      'Prisene er oppdatert siden du åpnet siden. Last inn siden på nytt for å se gjeldende pris. Kontakt oss hvis feilen gjentar seg.'
+    )
+  }
 
   // Insert booking
   const { data: bookingId, error: insertError } = await supabase.rpc(

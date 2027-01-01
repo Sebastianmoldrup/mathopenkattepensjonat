@@ -36,7 +36,7 @@ These docs are committed, so keep them free of customer data and secrets.
 | [Play dates (lekedager)](playdates.md) | proposed | – | 018 (planned) |
 | [Waitlist cleanup](waitlist-cleanup.md) | in-progress | – | 017 |
 | [Burplassering month picker](burplassering-month-picker.md) | shipped | `08cacd6` 2026-11-15 | – |
-| [Versioned pricing](versioned-pricing.md) | shipped (partially) | `afe34e7` 2026-10-16 | – |
+| [Versioned pricing](versioned-pricing.md) | shipped | `afe34e7` 2026-10-16, new prices 2027-01-01 | – |
 | [Avvik (incident reports)](avvik-incidents.md) | shipped | `9f56182` 2026-09-13 | 010, 012, 014 |
 | [Drop-off / pickup time](dropoff-pickup-time.md) | shipped | `9f56182` 2026-09-13 | 009, 011, 013, 015 |
 | [Login: unregistered-email prompt](login-unregistered-email.md) | shipped | `cd7d38d` 2026-09-13 | 008 |

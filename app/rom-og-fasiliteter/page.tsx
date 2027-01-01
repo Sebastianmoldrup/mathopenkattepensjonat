@@ -17,20 +17,24 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from '@/components/ui/accordion'
+import { getActivePricing } from '@/lib/booking/pricing'
+
+// Prices come from PRICING_VERSIONS (lib/booking/types.ts), not hardcoded.
+const PRICES = getActivePricing()
 
 const CAGE_TYPES = [
   {
     name: 'standard',
-    lowSeasonPrice: 220,
-    highSeasonPrice: 250,
+    lowSeasonPrice: PRICES.standard.low[1],
+    highSeasonPrice: PRICES.standard.high[1],
     img: 'standard',
     lowSeasonPrices: [
-      { amount: '1', price: 220 },
-      { amount: '2', price: 320 },
+      { amount: '1', price: PRICES.standard.low[1] },
+      { amount: '2', price: PRICES.standard.low[2] },
     ],
     highSeasonPrices: [
-      { amount: '1', price: 250 },
-      { amount: '2', price: 350 },
+      { amount: '1', price: PRICES.standard.high[1] },
+      { amount: '2', price: PRICES.standard.high[2] },
     ],
     list: [
       'Eget rom på L85, D90, H100',
@@ -40,22 +44,22 @@ const CAGE_TYPES = [
   },
   {
     name: 'senior & comfort',
-    lowSeasonPrice: 220,
-    highSeasonPrice: 250,
+    lowSeasonPrice: PRICES.senior_comfort.low[1],
+    highSeasonPrice: PRICES.senior_comfort.high[1],
     img: 'senior',
     lowSeasonPrices: [
       {
         amount: '1',
-        price: 220,
+        price: PRICES.senior_comfort.low[1],
       },
       {
         amount: '2',
-        price: 320,
+        price: PRICES.senior_comfort.low[2],
       },
     ],
     highSeasonPrices: [
-      { amount: '1', price: 250 },
-      { amount: '2', price: 350 },
+      { amount: '1', price: PRICES.senior_comfort.high[1] },
+      { amount: '2', price: PRICES.senior_comfort.high[2] },
     ],
     list: [
       'Eget rom på L90, D100, H80',
@@ -67,11 +71,11 @@ const CAGE_TYPES = [
   },
   {
     name: 'suite',
-    lowSeasonPrice: 400,
-    highSeasonPrice: 450,
+    lowSeasonPrice: PRICES.suite.low[1],
+    highSeasonPrice: PRICES.suite.high[1],
     img: 'suite',
-    lowSeasonPrices: [{ amount: 'Standard pris per døgn', price: 400 }],
-    highSeasonPrices: [{ amount: 'Standard pris per døgn', price: 450 }],
+    lowSeasonPrices: [{ amount: 'Standard pris per døgn', price: PRICES.suite.low[1] }],
+    highSeasonPrices: [{ amount: 'Standard pris per døgn', price: PRICES.suite.high[1] }],
     list: [
       'Eget rom på L85, D100, H240',
       'Seng, dokasse, mat- og vannskål',

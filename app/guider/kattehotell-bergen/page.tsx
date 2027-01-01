@@ -2,6 +2,10 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { OPENING_HOURS, formatRange } from '@/lib/booking/hours'
 import type { Metadata } from 'next'
+import { getActivePricing } from '@/lib/booking/pricing'
+
+// Prices come from PRICING_VERSIONS (lib/booking/types.ts), not hardcoded.
+const PRICES = getActivePricing()
 
 export const metadata: Metadata = {
   title: 'Kattehotell i Bergen – Mathopen Kattepensjonat i Bergen vest',
@@ -154,7 +158,8 @@ export default function Page() {
             <div>
               <p className="mb-1 font-medium text-foreground">Priser</p>
               <p>
-                Lavsesong fra 220 kr/dag, høysesong fra 250 kr/dag. Se
+                Lavsesong fra {PRICES.standard.low[1]} kr/dag, høysesong fra{' '}
+                {PRICES.standard.high[1]} kr/dag. Se
                 fullstendig prisliste på{' '}
                 <Link
                   href="/priser"

@@ -102,6 +102,7 @@ export function BookingSummary({
         checkinTime: checkinTime ?? undefined,
         checkoutTime: checkoutTime ?? undefined,
         timeNotes: timeNotes || undefined,
+        expectedPrice: breakdown.totalPrice,
         userEmail,
         userFirstName: userFirstName,
       })

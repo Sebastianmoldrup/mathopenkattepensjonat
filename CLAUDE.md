@@ -91,7 +91,7 @@ Key modules:
 
 **Date handling gotcha:** Always use local time (not `toISOString()`) when converting dates to `YYYY-MM-DD` strings — UTC shift causes off-by-one errors in CEST (UTC+2). Use the `localKey()` / `toLocalDateStr()` helpers.
 
-**Pricing note:** Both check-in day and check-out day are billed (day-based, not night-based), with a minimum of 2 days.
+**Pricing note:** Billing is per night: check-in day up to, but not including, check-out day (`calculatePriceBreakdown` loops `from` → `to` exclusive), with a minimum of 2 nights. Prices live in `PRICING_VERSIONS` (`lib/booking/types.ts`); the version is picked by the date the booking is created, and `booking.price` is a snapshot that is never recalculated.
 
 **Booking is a request, not an instant confirmation.** Status starts as `pending`; admin confirms separately. A `booking_snapshots` table stores a point-in-time snapshot of owner + cat details at booking time.
 

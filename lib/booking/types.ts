@@ -73,8 +73,8 @@ export const FIXED_HIGH_SEASON_RANGES: SeasonRange[] = [
 // cached), new bookings automatically start using the new prices, and
 // /priser automatically shows them too.
 //
-// Only ONE version exists today (the baseline, in effect since the site's
-// pricing was first set) -- nothing is scheduled to change yet.
+// Versions: the 2020 baseline, and the 2027-01-01 increase (standard/senior
+// +20 kr, suite 450/480).
 
 export interface PriceTable {
   low: Record<number, number>
@@ -104,17 +104,54 @@ export const PRICING_VERSIONS: PricingVersion[] = [
       },
     },
   },
-  // Example of a future change -- uncomment, fill in the real numbers and
-  // date, and deploy ahead of the effective date:
-  // {
-  //   effectiveFrom: '2027-01-01',
-  //   pricing: {
-  //     standard: { low: { 1: 0, 2: 0 }, high: { 1: 0, 2: 0 } },
-  //     senior_comfort: { low: { 1: 0, 2: 0 }, high: { 1: 0, 2: 0 } },
-  //     suite: { low: { 1: 0, 2: 0, 3: 0 }, high: { 1: 0, 2: 0, 3: 0 } },
-  //   },
-  // },
+  // Bookings created from 1 Jan 2027: standard and senior_comfort +20 kr
+  // per cage per night; suite 450 (low) / 480 (high). Existing bookings keep
+  // their stored price.
+  {
+    effectiveFrom: '2027-01-01',
+    pricing: {
+      standard: {
+        low: { 1: 240, 2: 340 },
+        high: { 1: 270, 2: 370 },
+      },
+      senior_comfort: {
+        low: { 1: 240, 2: 340 },
+        high: { 1: 270, 2: 370 },
+      },
+      suite: {
+        low: { 1: 450, 2: 450, 3: 450 },
+        high: { 1: 480, 2: 480, 3: 480 },
+      },
+    },
+  },
+  // Next change: append a new entry here (keep ascending by effectiveFrom).
+  // NOTE: marketing pages read "today's" prices at build/render time, so a
+  // change dated in the FUTURE would also need those pages rendered
+  // dynamically (or a redeploy on that date). A change effective on or
+  // before the deploy date needs nothing extra.
 ]
+
+// Fail fast (at build, since static pages import this module) rather than
+// silently pricing a missing combination at 0 kr via getPricePerCagePerDay's
+// `?? 0` fallback.
+PRICING_VERSIONS.forEach((version, i) => {
+  const prev = PRICING_VERSIONS[i - 1]
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(version.effectiveFrom))
+    throw new Error(`PRICING_VERSIONS[${i}]: effectiveFrom must be YYYY-MM-DD`)
+  if (prev && version.effectiveFrom <= prev.effectiveFrom)
+    throw new Error(`PRICING_VERSIONS must be sorted ascending (at ${version.effectiveFrom})`)
+  for (const cage of Object.keys(CAGE_CONFIGS) as CageType[]) {
+    for (const season of ['low', 'high'] as const) {
+      for (let cats = 1; cats <= CAGE_CONFIGS[cage].maxCats; cats++) {
+        const price = version.pricing[cage]?.[season]?.[cats]
+        if (typeof price !== 'number' || !(price > 0))
+          throw new Error(
+            `PRICING_VERSIONS ${version.effectiveFrom}: missing/invalid price for ${cage} ${season} ${cats} cat(s)`
+          )
+      }
+    }
+  }
+})
 
 // ─── Cats ─────────────────────────────────────────────────────────────────────
 

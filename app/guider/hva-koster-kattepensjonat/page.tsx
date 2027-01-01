@@ -1,11 +1,15 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import type { Metadata } from 'next'
+import { getActivePricing } from '@/lib/booking/pricing'
+
+// Prices come from PRICING_VERSIONS (lib/booking/types.ts), not hardcoded.
+const PRICES = getActivePricing()
 
 export const metadata: Metadata = {
   title: 'Hva koster det å ha katt på kattepensjonat? – Priser og hva som er inkludert',
   description:
-    'Se hva kattepensjonat koster i 2026 – lavsesong fra 220 kr/dag, høysesong fra 250 kr/dag. Vi forklarer hva som er inkludert, og hva som påvirker prisen.',
+    `Se hva kattepensjonat koster i 2027 – lavsesong fra ${PRICES.standard.low[1]} kr/dag, høysesong fra ${PRICES.standard.high[1]} kr/dag. Vi forklarer hva som er inkludert, og hva som påvirker prisen.`,
 }
 
 export default function Page() {
@@ -55,7 +59,7 @@ export default function Page() {
                     Lavsesong
                   </td>
                   <td className="px-4 py-3 font-medium text-foreground">
-                    Fra 220 kr
+                    Fra {PRICES.standard.low[1]} kr
                   </td>
                 </tr>
                 <tr>
@@ -63,7 +67,7 @@ export default function Page() {
                     Høysesong
                   </td>
                   <td className="px-4 py-3 font-medium text-foreground">
-                    Fra 250 kr
+                    Fra {PRICES.standard.high[1]} kr
                   </td>
                 </tr>
               </tbody>

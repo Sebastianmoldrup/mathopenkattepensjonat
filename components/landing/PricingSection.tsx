@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { OPENING_HOURS, formatRange } from '@/lib/booking/hours'
+import { getActivePricing } from '@/lib/booking/pricing'
+
+// Prices come from PRICING_VERSIONS (lib/booking/types.ts), not hardcoded.
+const PRICES = getActivePricing()
 
 function useVisible(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null)
@@ -47,17 +51,17 @@ export function PricingSection() {
                       {
                         label: 'Lavsesong',
                         prices: [
-                          { label: '1 katt', price: '220 kr' },
-                          { label: '2 katter', price: '320 kr' },
-                          { label: '3 katter', price: '400 kr' },
+                          { label: '1 katt', price: `${PRICES.standard.low[1]} kr` },
+                          { label: '2 katter', price: `${PRICES.standard.low[2]} kr` },
+                          { label: '3 katter', price: `${PRICES.suite.low[3]} kr` },
                         ],
                       },
                       {
                         label: 'Høysesong',
                         prices: [
-                          { label: '1 katt', price: '250 kr' },
-                          { label: '2 katter', price: '350 kr' },
-                          { label: '3 katter', price: '450 kr' },
+                          { label: '1 katt', price: `${PRICES.standard.high[1]} kr` },
+                          { label: '2 katter', price: `${PRICES.standard.high[2]} kr` },
+                          { label: '3 katter', price: `${PRICES.suite.high[3]} kr` },
                         ],
                       },
                     ].map(({ label, prices }, i) => (
